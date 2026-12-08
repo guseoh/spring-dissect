@@ -4,6 +4,7 @@ import dev.guseoh.shop.common.NotFoundException;
 import dev.guseoh.shop.common.PageResponse;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
+import lombok.RequiredArgsConstructor;
 
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
@@ -14,14 +15,11 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
+@RequiredArgsConstructor
 @RequestMapping("/api/products")
 class ProductController {
 
     private final ProductRepository products;
-
-    ProductController(ProductRepository products) {
-        this.products = products;
-    }
 
     @GetMapping
     PageResponse<ProductResponse> list(@RequestParam(defaultValue = "0") @Min(0) int page,

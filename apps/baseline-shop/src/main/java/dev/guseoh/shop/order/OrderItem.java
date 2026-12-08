@@ -7,8 +7,13 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 
 @Entity
+@Getter(AccessLevel.PACKAGE)
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class OrderItem {
 
     @Id
@@ -25,25 +30,10 @@ public class OrderItem {
 
     private long unitPrice;
 
-    protected OrderItem() {
-    }
-
     OrderItem(Order order, Product product, int quantity) {
         this.order = order;
         this.product = product;
         this.quantity = quantity;
         this.unitPrice = product.getPrice();
-    }
-
-    Product getProduct() {
-        return product;
-    }
-
-    int getQuantity() {
-        return quantity;
-    }
-
-    long getUnitPrice() {
-        return unitPrice;
     }
 }

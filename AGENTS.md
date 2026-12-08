@@ -62,4 +62,6 @@ docker compose up -d --wait
 
 - 기본 toolchain은 Java 25. Spring · Hibernate · 바이트코드 도구의 호환성 문제가 있는 모듈만
   모듈 단위로 Java 21을 재정의하고 이유를 남긴다.
+- Lombok을 쓴다. 엔티티에는 `@Getter`, `@NoArgsConstructor(access = PROTECTED)`만 두고 `@Data`, `@Setter`는 쓰지 않는다.
+  생성자 주입은 `@RequiredArgsConstructor`, DTO는 `record`. `core-cs/` Kata에는 쓰지 않는다.
 - 테스트는 JUnit Jupiter. DB가 필요한 테스트는 Testcontainers PostgreSQL을 쓴다.

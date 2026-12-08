@@ -16,8 +16,13 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OrderBy;
 import jakarta.persistence.Table;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 
 @Entity
+@Getter(AccessLevel.PACKAGE)
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Table(name = "orders")
 public class Order {
 
@@ -36,9 +41,6 @@ public class Order {
     @OrderBy("id")
     private List<OrderItem> items = new ArrayList<>();
 
-    protected Order() {
-    }
-
     Order(Customer customer, Instant createdAt) {
         this.customer = customer;
         this.status = "PLACED";
@@ -47,25 +49,5 @@ public class Order {
 
     void addItem(Product product, int quantity) {
         items.add(new OrderItem(this, product, quantity));
-    }
-
-    Long getId() {
-        return id;
-    }
-
-    Customer getCustomer() {
-        return customer;
-    }
-
-    String getStatus() {
-        return status;
-    }
-
-    Instant getCreatedAt() {
-        return createdAt;
-    }
-
-    List<OrderItem> getItems() {
-        return items;
     }
 }

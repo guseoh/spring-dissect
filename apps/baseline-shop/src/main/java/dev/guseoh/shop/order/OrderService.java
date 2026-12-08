@@ -9,6 +9,7 @@ import dev.guseoh.shop.customer.Customer;
 import dev.guseoh.shop.customer.CustomerRepository;
 import dev.guseoh.shop.product.Product;
 import dev.guseoh.shop.product.ProductRepository;
+import lombok.RequiredArgsConstructor;
 
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
@@ -16,19 +17,13 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
+@RequiredArgsConstructor
 class OrderService {
 
     private final OrderRepository orders;
     private final CustomerRepository customers;
     private final ProductRepository products;
     private final Clock clock;
-
-    OrderService(OrderRepository orders, CustomerRepository customers, ProductRepository products, Clock clock) {
-        this.orders = orders;
-        this.customers = customers;
-        this.products = products;
-        this.clock = clock;
-    }
 
     /** 지연 로딩을 그대로 두었다. 주문 수에 비례해 SQL이 늘어나는 N+1이 기준선 동작이다. */
     @Transactional
