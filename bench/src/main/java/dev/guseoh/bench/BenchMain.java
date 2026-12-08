@@ -21,7 +21,16 @@ public final class BenchMain {
 
     private static final List<String> JVM_OPTIONS = List.of("-Xms256m", "-Xmx512m");
 
+    private static final Duration PATIENCE = Duration.ofMinutes(3);
+
     private BenchMain() {
+    }
+
+    private static final class HostBusyException extends RuntimeException {
+
+        HostBusyException(HostLoad.Sample sample) {
+            super(sample.toString());
+        }
     }
 
     public static void main(String[] args) throws IOException, InterruptedException {
@@ -40,6 +49,11 @@ public final class BenchMain {
                 System.out.println("  반복 " + i + "/" + plan.repeats());
                 repeats.add(measure(i, plan, jar, database, output));
             }
+        }
+        catch (HostBusyException e) {
+            System.out.println("  장비가 바빠 정식 측정을 중단한다 (" + e.getMessage() + "). 기록하지 않는다.");
+            System.out.println("  브라우저 · IDE · 다른 에이전트를 닫고 터미널에서 다시 실행한다.");
+            System.exit(2);
         }
 
         Result result = new Result(started, environment, plan,
@@ -71,7 +85,11 @@ public final class BenchMain {
             throws InterruptedException {
         String name = "run_" + number;
         database.cloneSeed(name);
-        double hostCpu = HostLoad.awaitQuiet();
+        boolean smoke = "smoke".equals(plan.name());
+        HostLoad.Sample host = HostLoad.awaitQuiet(smoke ? Duration.ZERO : PATIENCE);
+        if (!smoke && !host.quiet()) {
+            throw new HostBusyException(host);
+        }
         try (AppProcess app = AppProcess.start(jar, JVM_OPTIONS, database.appArguments(name),
                 output.resolve(name + ".log"));
                 LoadGenerator load = new LoadGenerator(app.baseUrl())) {
@@ -90,7 +108,7 @@ public final class BenchMain {
                 measured.add(new Result.Measured(workload.name(), workload.ratePerSecond(), statements, latency,
                         throughput));
             }
-            return new Result.Repeat(hostCpu, app.startupMillis(), idle, app.residentMiB(), measured);
+            return new Result.Repeat(host, app.startupMillis(), idle, app.residentMiB(), measured);
         }
     }
 }

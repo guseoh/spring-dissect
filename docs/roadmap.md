@@ -5,7 +5,8 @@
 
 | 주제 | 축 | 구현 상태 | 학습 상태 | STUDY | 다음 행동 |
 |---|---|---|---|---|---|
-| `apps/baseline-shop` | Top | 구현·스모크 (API · 시드) | 대기 | [STUDY](../apps/baseline-shop/STUDY.md) | `bench/` 최소 측정 |
+| `apps/baseline-shop` | Top | 구현·스모크 (API · 시드) | 대기 | [STUDY](../apps/baseline-shop/STUDY.md) | 데스크탑에서 [정식 측정](../bench/README.md#정식-측정-절차) |
+| `bench/` | 검증 | 구현·스모크 | 대기 | - | 정식 측정 |
 | `difftest/` | 검증 | 구현·스모크 (기준선 자체 비교) | 대기 | - | 첫 대안 엔진 연결 |
 
 ## 단계
@@ -24,7 +25,7 @@
 - [x] 고정 HTTP API 계약
 - [x] 고정 시드 데이터
 - [x] `difftest/` 최소 시나리오 재생기
-- [ ] `bench/` 최소 측정 스크립트
+- [x] `bench/` 최소 측정 스크립트
 - [ ] 첫 SQL · 스타트업 · RSS · p99 기준 수치
 
 ## 확장 연구 메뉴판

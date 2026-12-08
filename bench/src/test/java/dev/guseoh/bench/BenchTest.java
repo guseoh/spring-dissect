@@ -31,6 +31,13 @@ class BenchTest {
     }
 
     @Test
+    void treatsLowMemoryAsABusyHost() {
+        assertThat(new HostLoad.Sample(10, 4).quiet()).isTrue();
+        assertThat(new HostLoad.Sample(10, 1).quiet()).isFalse();
+        assertThat(new HostLoad.Sample(80, 4).quiet()).isFalse();
+    }
+
+    @Test
     void productIdsStayInTheSeedRange() {
         assertThat(IntStream.range(0, 5000).map(Workload::spread)).allMatch(id -> id >= 1 && id <= 1000);
     }

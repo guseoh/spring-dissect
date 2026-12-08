@@ -16,7 +16,7 @@ final class Reports {
     private static final String CAVEATS_NOTE = "⚠는 반복 간 편차(최대 − 최소)가 중앙값의 10%를 넘는 값이다.";
 
     private static final String BUSY_NOTE =
-            "장비 CPU 사용률이 30% 이상인 상태에서 측정했다. 수치를 비교 기준으로 쓰지 않는다.";
+            "장비가 바쁜 상태(CPU 30% 이상 또는 여유 메모리 2 GiB 미만)에서 측정했다. 수치를 비교 기준으로 쓰지 않는다.";
 
     private static final String[] CAVEATS = {
             "부하 생성기, 앱, PostgreSQL(Docker)이 같은 장비에서 돈다. 절대값이 아니라 같은 조건의 비교에 쓴다.",
@@ -33,7 +33,7 @@ final class Reports {
                 + result.plan().repeats() + "회, commit " + commit(result.environment()) + ")\n\n");
         out.append(format("  startup %s ms   idle %s MiB   after load %s MiB%n%n", value(summary.startupMillis(), 0),
                 value(summary.idleMiB(), 0), value(summary.loadedMiB(), 0)));
-        out.append("  측정 직전 CPU " + result.hostCpu() + (result.busyHost() ? "  (바쁜 장비: 비교 기준으로 쓰지 않음)" : "")
+        out.append("  측정 직전 " + result.hostStates() + (result.busyHost() ? "  (바쁜 장비: 비교 기준으로 쓰지 않음)" : "")
                 + "\n\n");
         out.append("  WORKLOAD                    SQL     RPS   RATE   p50 ms   p95 ms   p99 ms  ERR\n");
         for (Summary.Row row : summary.rows()) {
@@ -54,7 +54,7 @@ final class Reports {
                 .append("| OS | ").append(env.os()).append(" |\n")
                 .append("| JDK · 옵션 | ").append(env.jdk()).append(", `").append(env.jvmOptions()).append("` |\n")
                 .append("| DB | ").append(Database.IMAGE).append(" (Docker, fsync on), 고정 시드 `V2__seed.sql` |\n")
-                .append("| 측정 직전 CPU | ").append(result.hostCpu()).append(" |\n")
+                .append("| 측정 직전 장비 | ").append(result.hostStates()).append(" |\n")
                 .append("| 계획 | ").append(plan(result.plan())).append(" |\n")
                 .append("| 실행 | `./gradlew :bench:run` |\n\n");
         if (result.busyHost()) {
@@ -101,8 +101,8 @@ final class Reports {
             out.append("<p class=\"notice\">스모크 실행이다. 하네스 확인용이며 이 수치는 기록하지 않는다.</p>\n");
         }
         if (result.busyHost()) {
-            out.append("<p class=\"notice\">").append(BUSY_NOTE).append(" 측정 직전 CPU ")
-                    .append(escape(result.hostCpu())).append("</p>\n");
+            out.append("<p class=\"notice\">").append(BUSY_NOTE).append(" 측정 직전 ")
+                    .append(escape(result.hostStates())).append("</p>\n");
         }
         out.append("<section class=\"stats\">")
                 .append(card("스타트업", value(summary.startupMillis(), 0), "ms"))
