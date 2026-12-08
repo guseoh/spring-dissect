@@ -5,7 +5,7 @@
 
 | 주제 | 축 | 구현 상태 | 학습 상태 | STUDY | 다음 행동 |
 |---|---|---|---|---|---|
-| `apps/baseline-shop` | Top | 구현·스모크 (API · 시드) | 대기 | - | `difftest/` 시나리오 재생기 |
+| `apps/baseline-shop` | Top | 구현·스모크 (API · 시드) | 대기 | [STUDY](../apps/baseline-shop/STUDY.md) | `difftest/` 시나리오 재생기 |
 
 ## 단계
 
