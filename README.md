@@ -105,6 +105,7 @@
 
 | 문서 | 내용 |
 |---|---|
+| [bench](bench/README.md) | 측정 방법과 한계 |
 | [difftest](difftest/README.md) | 기준선 ↔ 대안 비교 방법, 리포트 화면, 한계 |
 | [baseline-shop STUDY](apps/baseline-shop/STUDY.md) | API 계약, 시드, 관찰한 병목, 남긴 결함 |
 | [로드맵](docs/roadmap.md) | 주제별 구현 상태, 학습 상태, 다음 행동 |

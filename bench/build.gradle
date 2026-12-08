@@ -1,0 +1,34 @@
+plugins {
+    id 'java'
+    id 'application'
+    id 'io.spring.dependency-management'
+}
+
+dependencyManagement {
+    imports {
+        mavenBom org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES
+    }
+}
+
+dependencies {
+    implementation 'tools.jackson.core:jackson-databind'
+    implementation 'org.testcontainers:testcontainers-postgresql'
+    implementation 'ch.qos.logback:logback-classic'
+    runtimeOnly 'org.postgresql:postgresql'
+
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testImplementation 'org.assertj:assertj-core'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+application {
+    mainClass = 'dev.guseoh.bench.BenchMain'
+    applicationDefaultJvmArgs = ['-Dstdout.encoding=UTF-8', '-Dstderr.encoding=UTF-8', '--enable-native-access=ALL-UNNAMED']
+}
+
+tasks.named('run') {
+    // 측정 대상은 별도 프로세스로 띄우는 실행 jar다.
+    dependsOn ':apps:baseline-shop:bootJar'
+    systemProperty 'bench.jar', rootProject.file('apps/baseline-shop/build/libs/baseline-shop-0.0.1-SNAPSHOT.jar')
+    systemProperty 'bench.root', rootProject.projectDir
+}

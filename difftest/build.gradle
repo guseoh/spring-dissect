@@ -27,5 +27,5 @@ dependencies {
 
 application {
     mainClass = 'dev.guseoh.difftest.DifftestMain'
-    applicationDefaultJvmArgs = ['-Dstdout.encoding=UTF-8', '-Dstderr.encoding=UTF-8']
+    applicationDefaultJvmArgs = ['-Dstdout.encoding=UTF-8', '-Dstderr.encoding=UTF-8', '--enable-native-access=ALL-UNNAMED']
 }
