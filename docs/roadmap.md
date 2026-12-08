@@ -5,7 +5,7 @@
 
 | 주제 | 축 | 구현 상태 | 학습 상태 | STUDY | 다음 행동 |
 |---|---|---|---|---|---|
-| `apps/baseline-shop` | Top | 구현·스모크 (뼈대만) | 대기 | - | HTTP API 계약과 시드 데이터 정하기 |
+| `apps/baseline-shop` | Top | 구현·스모크 (API · 시드) | 대기 | - | `difftest/` 시나리오 재생기 |
 
 ## 단계
 
@@ -20,8 +20,8 @@
 
 - [x] 저장소 뼈대, 문서, CI
 - [x] `apps/baseline-shop` 기동 뼈대와 공통 PostgreSQL
-- [ ] 고정 HTTP API 계약
-- [ ] 고정 시드 데이터
+- [x] 고정 HTTP API 계약
+- [x] 고정 시드 데이터
 - [ ] `difftest/` 최소 시나리오 재생기
 - [ ] `bench/` 최소 측정 스크립트
 - [ ] 첫 SQL · 스타트업 · RSS · p99 기준 수치

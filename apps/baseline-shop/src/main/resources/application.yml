@@ -8,3 +8,8 @@ spring:
   jpa:
     # 기준선은 Spring Boot 기본값을 그대로 둔다. OSIV는 이후 실험 대상이라 명시해 둔다.
     open-in-view: true
+    hibernate:
+      ddl-auto: validate
+  mvc:
+    problemdetails:
+      enabled: true
