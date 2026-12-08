@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="240" viewBox="0 0 760 240" role="img" aria-label="spring-dissect">
+<rect x="0.5" y="0.5" width="759" height="239" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+<text x="44" y="112" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="40" font-weight="700" fill="#1f2328">spring-<tspan fill="#3fae49">dissect</tspan></text>
+<text x="46" y="148" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#59636e">one baseline app, layer by layer</text>
+<text x="46" y="172" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#59636e">swap · difftest · measure</text>
+<rect x="500" y="24" width="200" height="22" rx="5" fill="#f6f8fa" stroke="#d0d7de"/>
+<text x="600" y="39" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#1f2328">Web</text>
+<rect x="500" y="52" width="200" height="22" rx="5" fill="#f6f8fa" stroke="#d0d7de"/>
+<text x="600" y="67" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#1f2328">DI</text>
+<rect x="500" y="80" width="200" height="22" rx="5" fill="#f6f8fa" stroke="#d0d7de"/>
+<text x="600" y="95" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#1f2328">AOP / Tx</text>
+<rect x="528" y="108" width="200" height="22" rx="5" fill="#f6f8fa" stroke="#3fae49"/>
+<text x="628" y="123" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#1f2328">ORM</text>
+<rect x="500" y="136" width="200" height="22" rx="5" fill="#f6f8fa" stroke="#d0d7de"/>
+<text x="600" y="151" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#1f2328">DB</text>
+<rect x="500" y="164" width="200" height="22" rx="5" fill="#f6f8fa" stroke="#d0d7de"/>
+<text x="600" y="179" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#1f2328">Cache</text>
+<rect x="500" y="192" width="200" height="22" rx="5" fill="#f6f8fa" stroke="#d0d7de"/>
+<text x="600" y="207" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#1f2328">Storage</text>
+<line x1="470" y1="119" x2="520" y2="119" stroke="#3fae49" stroke-width="2" stroke-dasharray="5 4"/>
+</svg>

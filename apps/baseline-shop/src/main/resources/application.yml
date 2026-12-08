@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: baseline-shop
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/shop}
+    username: ${DB_USERNAME:shop}
+    password: ${DB_PASSWORD:shop}
+  jpa:
+    # 기준선은 Spring Boot 기본값을 그대로 둔다. OSIV는 이후 실험 대상이라 명시해 둔다.
+    open-in-view: true
