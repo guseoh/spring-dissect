@@ -2,3 +2,4 @@ rootProject.name = 'spring-dissect'
 
 // 실제로 착수한 모듈만 등록한다.
 include 'apps:baseline-shop'
+include 'difftest'

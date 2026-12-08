@@ -56,6 +56,7 @@
 docker compose up -d --wait
 ./gradlew build
 ./gradlew :apps:baseline-shop:bootRun
+./gradlew :difftest:run
 ```
 
 ## 빌드 규칙
