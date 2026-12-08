@@ -10,6 +10,10 @@ spring:
     open-in-view: true
     hibernate:
       ddl-auto: validate
+  jackson:
+    deserialization:
+      # 1.9 같은 값이 조용히 1로 잘리지 않고 400이 되게 한다.
+      accept-float-as-int: false
   mvc:
     problemdetails:
       enabled: true
