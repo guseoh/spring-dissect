@@ -81,7 +81,7 @@
 
 | 구성 | `difftest` | 스타트업 | RSS 메모리 | RPS / p99 | SQL 수 |
 |---|---|---:|---:|---:|---:|
-| `apps/baseline-shop` (기준선) | 기준 | 미측정 | 미측정 | 미측정 | 미측정 |
+| [`apps/baseline-shop`](apps/baseline-shop/STUDY.md) (기준선) | 기준 | 미측정 | 미측정 | 미측정 | **102** (주문 20건 목록) |
 
 실행하지 않은 수치는 적지 않습니다. 수치에는 커밋 SHA, JDK 옵션, 입력 · 시드, 실행 명령,
 **효과가 사라지는 조건**을 함께 남깁니다.
@@ -105,6 +105,7 @@
 
 | 문서 | 내용 |
 |---|---|
+| [baseline-shop STUDY](apps/baseline-shop/STUDY.md) | API 계약, 시드, 관찰한 병목, 남긴 결함 |
 | [로드맵](docs/roadmap.md) | 주제별 구현 상태, 학습 상태, 다음 행동 |
 | [호환성 · 벤치마크 원장](docs/compat-ledger.md) | 통과율, 알려진 갭, 측정 기록 |
 | [검증 · 측정 프로토콜](docs/research-protocol.md) | 측정 방법, `STUDY.md` 양식, OpenJDK 참조 |
